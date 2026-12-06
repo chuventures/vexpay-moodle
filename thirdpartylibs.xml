@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<libraries>
+  <library>
+    <location>classes/local/vexcore</location>
+    <name>VEX Pay store-plugin core (PHP)</name>
+    <description>The rules and the small API client every VEX Pay store plugin shares, copied in unchanged under this plugin's namespace. Do not edit: it is replaced as a whole when the core changes.</description>
+    <version>1.1.0</version>
+    <license>MIT</license>
+    <licenseversion></licenseversion>
+    <copyrights>
+      <copyright>2026 Chu Capital, C.A.</copyright>
+    </copyrights>
+  </library>
+</libraries>

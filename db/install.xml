@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<XMLDB PATH="payment/gateway/vexpay/db" VERSION="20261206" COMMENT="XMLDB file for the VEX Pay payment gateway"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="../../../../lib/xmldb/xmldb.xsd"
+>
+  <TABLES>
+    <TABLE NAME="paygw_vexpay" COMMENT="One VEX Pay checkout attempt per row, from opening the checkout to delivering the order">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="accountid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false" COMMENT="Payment account"/>
+        <FIELD NAME="component" TYPE="char" LENGTH="100" NOTNULL="true" SEQUENCE="false" COMMENT="Component of the payable item"/>
+        <FIELD NAME="paymentarea" TYPE="char" LENGTH="50" NOTNULL="true" SEQUENCE="false" COMMENT="Payment area of the payable item"/>
+        <FIELD NAME="itemid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false" COMMENT="Item id of the payable item"/>
+        <FIELD NAME="userid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false" COMMENT="User who pays and gets the order"/>
+        <FIELD NAME="amount" TYPE="char" LENGTH="20" NOTNULL="true" SEQUENCE="false" COMMENT="Amount charged, surcharge included"/>
+        <FIELD NAME="currency" TYPE="char" LENGTH="3" NOTNULL="true" SEQUENCE="false" COMMENT="USD or VES"/>
+        <FIELD NAME="mode" TYPE="char" LENGTH="4" NOTNULL="true" DEFAULT="test" SEQUENCE="false" COMMENT="test or live: which key and secret this attempt uses"/>
+        <FIELD NAME="reference" TYPE="char" LENGTH="64" NOTNULL="false" SEQUENCE="false" COMMENT="Checkout reference sent to VEX Pay"/>
+        <FIELD NAME="sessionid" TYPE="char" LENGTH="100" NOTNULL="false" SEQUENCE="false" COMMENT="VEX Pay checkout session id"/>
+        <FIELD NAME="checkouturl" TYPE="text" NOTNULL="false" SEQUENCE="false" COMMENT="Hosted checkout URL"/>
+        <FIELD NAME="vexpaymentid" TYPE="char" LENGTH="100" NOTNULL="false" SEQUENCE="false" COMMENT="VEX Pay payment id"/>
+        <FIELD NAME="method" TYPE="char" LENGTH="40" NOTNULL="false" SEQUENCE="false" COMMENT="Payment method code reported by VEX Pay"/>
+        <FIELD NAME="status" TYPE="char" LENGTH="20" NOTNULL="false" SEQUENCE="false" COMMENT="Latest VEX Pay status (only moves forward)"/>
+        <FIELD NAME="reported" TYPE="char" LENGTH="20" NOTNULL="true" DEFAULT="none" SEQUENCE="false" COMMENT="What was carried into Moodle: none, pending, paid, failed, refunded"/>
+        <FIELD NAME="closed" TYPE="int" LENGTH="1" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="The checkout session is closed"/>
+        <FIELD NAME="canceled" TYPE="int" LENGTH="1" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="The attempt was canceled on the Moodle side"/>
+        <FIELD NAME="followup" TYPE="char" LENGTH="30" NOTNULL="false" SEQUENCE="false" COMMENT="underpaid or paid_after_cancel"/>
+        <FIELD NAME="syncfailures" TYPE="int" LENGTH="4" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Failed deliveries in a row"/>
+        <FIELD NAME="nextsyncat" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="When to retry a failed delivery (0 = not due)"/>
+        <FIELD NAME="alerted" TYPE="int" LENGTH="1" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="The give-up line was logged"/>
+        <FIELD NAME="paymentid" TYPE="int" LENGTH="10" NOTNULL="false" SEQUENCE="false" COMMENT="Moodle payment, set once when the order is delivered"/>
+        <FIELD NAME="timelastchecked" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="timemodified" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+        <KEY NAME="accountid" TYPE="foreign" FIELDS="accountid" REFTABLE="payment_accounts" REFFIELDS="id"/>
+        <KEY NAME="userid" TYPE="foreign" FIELDS="userid" REFTABLE="user" REFFIELDS="id"/>
+        <KEY NAME="paymentid" TYPE="foreign-unique" FIELDS="paymentid" REFTABLE="payments" REFFIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="reference" UNIQUE="true" FIELDS="reference"/>
+        <INDEX NAME="item" UNIQUE="false" FIELDS="userid, component, paymentarea, itemid"/>
+        <INDEX NAME="closed" UNIQUE="false" FIELDS="closed, timelastchecked"/>
+        <INDEX NAME="nextsyncat" UNIQUE="false" FIELDS="nextsyncat"/>
+      </INDEXES>
+    </TABLE>
+  </TABLES>
+</XMLDB>
