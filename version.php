@@ -25,8 +25,8 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'paygw_vexpay';
-$plugin->version   = 2026120600;
-$plugin->release   = '0.1.0';
+$plugin->version   = 2026121100;
+$plugin->release   = '0.1.1';
 $plugin->maturity  = MATURITY_BETA;
 // Moodle 4.5 LTS and later: 4.5, 5.1, 5.2 and 5.3 LTS are the supported branches in December 2026.
 $plugin->requires  = 2024100700;

@@ -3,7 +3,7 @@
 Take course fees in bolívares (VES) or US dollars (USD) through the VEX Pay hosted checkout. Works with every Moodle feature that uses the payment API, such as "Enrolment on payment" (enrol_fee).
 
 - Moodle 4.5 LTS, 5.1, 5.2 and 5.3 LTS. PHP 8.1 or later. Moodle cron must run.
-- Beta (0.1.0). Try it with a test key first.
+- Beta (0.1.1). Try it with a test key first.
 
 ## How it works
 

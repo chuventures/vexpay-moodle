@@ -28,7 +28,7 @@ final class plugin {
     public const NAME = 'vexpay-moodle';
 
     /** Plugin version, same as version.php $plugin->release and the VERSION file. */
-    public const VERSION = '0.1.0';
+    public const VERSION = '0.1.1';
 
     /** Prefix of every checkout reference this plugin creates. */
     public const PREFIX = 'mdl_';
